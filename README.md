@@ -20,7 +20,11 @@ Edit index.html directly. No build step is needed. Run the synthetic regression 
 ## Authors
 
 - Dr. Rogerio Margis — LGPP, UFRGS
-- Dr. Nureyev Ferreira Rodrigues — HCPA
 - Dr. Geancarlo Zanatta — LABEC, UFRGS
+
+## Project collaborators
+
+- Dr. Nureyev Ferreira Rodrigues — Hospital de Clínicas de Porto Alegre (HCPA)
+- Vitor Pinheiro Margis
 
 Funding acknowledgments and logo credits are included in the application.
