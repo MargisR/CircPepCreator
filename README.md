@@ -1,6 +1,6 @@
 # CircPepCreator
 
-[Open CircPepCreator](https://circpepcreator.surge.sh/)
+[Open CircPepCreator](https://circpepcreator.margis.dev/) · [Surge mirror](https://circpepcreator-margis.surge.sh/)
 
 Find candidate peptides spanning circular RNA back-splice junctions (BSJs). Sequence processing runs locally in Web Workers. For offline use, build the single-file dist/index.html (see Development) and open it in a modern browser. It embeds all scripts, styles and images.
 
@@ -25,7 +25,11 @@ Edit the files in frontend/. No build step is needed during development: open fr
 
 Run the synthetic regression tests with Node.js 24 using `node tests/bsj.cjs`.
 
-`python scripts/bundle.py` inlines the stylesheet, script and images into one self-contained dist/index.html. That file is the offline download and the only file to publish for static deployment (for example `surge dist circpepcreator.surge.sh`).
+`python scripts/bundle.py` inlines the stylesheet, script and images into one self-contained dist/index.html. That file is the offline download and the only file published.
+
+## Deployment
+
+GitHub Actions (.github/workflows/deploy.yml) tests every pull request. Each push to main is tested, bundled and published to [circpepcreator.margis.dev](https://circpepcreator.margis.dev/) (Vercel project circpepcreator) and [circpepcreator-margis.surge.sh](https://circpepcreator-margis.surge.sh/). The workflow then checks that both sites serve the new build. It needs the repository secrets SURGE_LOGIN, SURGE_TOKEN and VERCEL_TOKEN. The old circpepcreator.surge.sh belongs to another Surge account and is not updated.
 
 ## Authors
 
