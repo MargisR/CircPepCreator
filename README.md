@@ -1,0 +1,26 @@
+# CircPepCreator
+
+[Open CircPepCreator](https://circpepcreator.surge.sh/)
+
+Find candidate peptides spanning circular RNA back-splice junctions (BSJs). Download index.html and open it in a modern browser for offline use. The HTML embeds all scripts, styles and images. Sequence processing runs locally in Web Workers.
+
+## Workflow
+
+1. Load a nucleotide FASTA containing one full circle per record in the 5′ to 3′ direction, with the BSJ between the last and first base. Use A, C, G, T or U.
+2. Select a minimum length (at least five residues). Optionally exclude K or R at the BSJ. The filter examines only the lowercase junction markers.
+3. Optionally select a protein FASTA. Generate peptides and download peptide and nucleotide ORF files linked by identical headers. Coordinates are one-based. ORFs include the stop codon.
+4. With a proteome, exact contiguous matches are separated from unmatched candidates. Trypsin/P cleaves the unmatched peptides after K or R, including before P. A second screen removes fragments found in the reference. Download FASTA, CSV and PNG results for each available stage.
+
+Translation starts at each AUG and ends at the first in-frame stop within one revolution. Two complete residues are required on each side of the BSJ. One lowercase residue marks a split codon, two mark a junction between codons. Preserve case when importing previously exported peptides for standalone digestion. Counts include repeated records. Predictions alone do not establish translation.
+
+## Development
+
+Edit index.html directly. No build step is needed. Run the synthetic regression tests with Node.js 24 using `node tests/bsj.cjs`. For static deployment, publish only index.html.
+
+## Authors
+
+- Dr. Rogerio Margis — LGPP, UFRGS
+- Dr. Nureyev Ferreira Rodrigues — HCPA
+- Dr. Geancarlo Zanatta — LABEC, UFRGS
+
+Funding acknowledgments and logo credits are included in the application.
