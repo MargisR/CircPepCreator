@@ -1,0 +1,73 @@
+# Pull requests are tested. Every push to main is tested, bundled into one
+# self-contained dist/index.html and published to Surge and Vercel:
+#   https://circpepcreator-margis.surge.sh
+#   https://circpepcreator.margis.dev (Vercel project circpepcreator)
+# Repository secrets: SURGE_LOGIN, SURGE_TOKEN (`surge token`) and VERCEL_TOKEN.
+name: Test and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+# One deploy at a time; a newer push waits instead of cancelling a deploy halfway.
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  SURGE_DOMAIN: circpepcreator-margis.surge.sh
+  VERCEL_ORG_ID: team_bVtUqTCvO6vereFsyxJpk2oT
+  VERCEL_PROJECT_ID: prj_mgQqoQOTB9yaPunWu8aKu24Tdg2c
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Frontend tests
+        run: for t in tests/*.cjs; do echo "== $t"; node "$t"; done
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - name: Bundle
+        run: python scripts/bundle.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: CircPepCreator
+          path: dist/index.html
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: CircPepCreator
+          path: dist
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Deploy to Vercel
+        run: npx --yes vercel@latest deploy dist --prod --yes --token "$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - name: Deploy to Surge
+        run: npx --yes surge dist "$SURGE_DOMAIN"
+        env:
+          SURGE_LOGIN: ${{ secrets.SURGE_LOGIN }}
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+      - name: Check both sites serve this build
+        run: |
+          for url in https://circpepcreator.margis.dev "https://$SURGE_DOMAIN"; do
+            curl -fsS --retry 5 --retry-delay 5 --retry-all-errors "$url" -o live.html
+            cmp live.html dist/index.html && echo "OK $url"
+          done
