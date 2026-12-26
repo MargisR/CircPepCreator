@@ -1,5 +1,5 @@
-const fs=require('fs'),assert=require('assert'),h=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8')
-const js=h.split('<script>')[1].split('</script>')[0];new Function(js)
+const fs=require('fs'),assert=require('assert')
+const js=fs.readFileSync(require('path').join(__dirname,'..','frontend','app.js'),'utf8');new Function(js)
 const worker=new Function(js.slice(js.indexOf('async function processFile'),js.indexOf('let selected='))+';return processFile')()
 ;(async()=>{
 let d

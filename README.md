@@ -2,7 +2,7 @@
 
 [Open CircPepCreator](https://circpepcreator.surge.sh/)
 
-Find candidate peptides spanning circular RNA back-splice junctions (BSJs). Download index.html and open it in a modern browser for offline use. The HTML embeds all scripts, styles and images. Sequence processing runs locally in Web Workers.
+Find candidate peptides spanning circular RNA back-splice junctions (BSJs). Sequence processing runs locally in Web Workers. For offline use, build the single-file dist/index.html (see Development) and open it in a modern browser. It embeds all scripts, styles and images.
 
 ## Workflow
 
@@ -13,9 +13,19 @@ Find candidate peptides spanning circular RNA back-splice junctions (BSJs). Down
 
 Translation starts at each AUG and ends at the first in-frame stop within one revolution. Two complete residues are required on each side of the BSJ. One lowercase residue marks a split codon, two mark a junction between codons. Preserve case when importing previously exported peptides for standalone digestion. Counts include repeated records. Predictions alone do not establish translation.
 
+## Organization
+
+- frontend/ contains index.html, styles.css, app.js and the institutional images in assets/.
+- scripts/ contains the development server and the single-file bundler.
+- tests/ contains the synthetic regression tests.
+
 ## Development
 
-Edit index.html directly. No build step is needed. Run the synthetic regression tests with Node.js 24 using `node tests/bsj.cjs`. For static deployment, publish only index.html.
+Edit the files in frontend/. No build step is needed during development: open frontend/index.html directly, or serve it at http://127.0.0.1:3010 with `python scripts/frontend.py`.
+
+Run the synthetic regression tests with Node.js 24 using `node tests/bsj.cjs`.
+
+`python scripts/bundle.py` inlines the stylesheet, script and images into one self-contained dist/index.html. That file is the offline download and the only file to publish for static deployment (for example `surge dist circpepcreator.surge.sh`).
 
 ## Authors
 
