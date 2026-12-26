@@ -26,7 +26,7 @@ body{background:#042c21;color:#f5fff9;color-scheme:dark}header{background:#03231
 <input type="file" id="digestInput" aria-label="Unmatched peptide FASTA"><button class="border" id="digestRun">Digest peptides</button></details><footer><div class=row><h2>Peptides and ORFs</h2><button hidden id=save>↓ Download peptide FASTA</button><button hidden id=saveOrf>↓ Download ORF FASTA</button></div><div id=tracking hidden><progress aria-label="Analysis progress" id=meter max=1 value=0></progress><div class=row><span id=eta></span><button id=cancel>Cancel analysis</button></div></div><p id=statusText role=status></p><div hidden id="filtered" style="border-top:1px solid #407461;padding-top:20px"><h2>Reference comparison</h2><p id="refStats"></p>
 <div class=row><b>Unmatched</b><div><button id="uPep">↓ Peptide FASTA</button><button id="uOrf">↓ ORF FASTA</button></div></div>
 <div class=row><b>Matched</b><div><button id="mPep">↓ Peptide FASTA</button><button id="mOrf">↓ ORF FASTA</button></div></div>
-<section hidden id="summaryU"><div><table><caption>Filtered peptides · Absent from the reference</caption><tbody id="metricsU"></tbody></table><button id="csvU" class="border">↓ Download statistics (CSV)</button><p>Lengths in amino acids (aa). Population SD includes all unmatched peptides. Invalid input records are excluded.</p></div><div id="plotU"><canvas id="chartU" width="2400" height="1440" role="img" aria-label="Peptide counts by length in amino acids"></canvas><button id="pngU">↓ Download chart (PNG)</button></div></section><p id="noU" hidden>No unmatched peptides to plot.</p></div><div id="digestResult" hidden><div class="row"><h2>Trypsin/P digestion</h2><button class="border" id="trySave">↓ Trypticdigestion.fasta</button></div><p id="tryCount"></p><section hidden id="summaryT"><div><table><caption>BSJ-spanning tryptic peptides</caption><tbody id="metricsT"></tbody></table><button id="csvT" class="border">↓ Download statistics (CSV)</button><p>Lengths in amino acids (aa). Population SD includes all retained fragments. Repeated sequences are counted individually.</p></div><div id="plotT"><canvas id="chartT" width="2400" height="1440" role="img" aria-label="Peptide counts by length in amino acids"></canvas><button id="pngT">↓ Download chart (PNG)</button></div></section><p>Cleavage after K or R, including K–P and R–P sites, with zero missed cleavages. Each fragment spans the BSJ with at least two complete residues per side. The parent peptide length threshold does not apply to fragments. With a reference proteome, a second screen automatically removes fragments that occur anywhere within a reference protein, ignoring case. The first digestion results remain available.</p></div><div id="secondResult" hidden><h2>Second proteome screen</h2><p id="secondCount"></p><div class="row"><button id="secondSave" class="border">↓ Retained tryptic FASTA</button><button id="secondMatched">↓ Removed tryptic FASTA</button></div><section hidden id="summaryS"><div><table><caption>After the second proteome screen</caption><tbody id="metricsS"></tbody></table><button id="csvS" class="border">↓ Download statistics (CSV)</button><p>Lengths in amino acids (aa). Population SD includes all retained fragments. Repeated sequences are counted individually.</p></div><div id="plotS"><canvas id="chartS" width="2400" height="1440" role="img" aria-label="Peptide counts by length in amino acids"></canvas><button id="pngS">↓ Download chart (PNG)</button></div></section></div><section hidden id="summary"><div><table><caption>Unfiltered · All candidate peptides</caption><tbody id="metrics"></tbody></table><button id="csv" class="border">↓ Download statistics (CSV)</button><p>Lengths in amino acids (aa). Population SD includes all generated peptides. Invalid input records are excluded.</p></div><div id="plot"><canvas id="chart" width="2400" height="1440" role="img" aria-label="Peptide counts by length in amino acids"></canvas><button id="png">↓ Download chart (PNG)</button></div></section><p>Both files use identical headers. ORFs include the stop codon and use DNA notation (T instead of U).</p><pre id=out></pre></footer>
+<section hidden id="summaryU"><div><table><caption>Filtered peptides · Absent from the reference</caption><tbody id="metricsU"></tbody></table><button id="csvU" class="border">↓ Download statistics (CSV)</button><p>Lengths in amino acids (aa). Population SD includes all unmatched peptides. Invalid input records are excluded.</p></div><div id="plotU"><canvas id="chartU" width="2400" height="1440" role="img" aria-label="Peptide counts by length in amino acids"></canvas><button id="pngU">↓ Download chart (PNG)</button></div></section><p id="noU" hidden>No unmatched peptides to plot.</p></div><div id="digestResult" hidden><div class="row"><h2>Trypsin/P digestion</h2><button class="border" id="trySave">↓ Trypticdigestion.fasta</button></div><p id="tryCount"></p><section hidden id="summaryT"><div><table><caption>BSJ-spanning tryptic peptides</caption><tbody id="metricsT"></tbody></table><button id="csvT" class="border">↓ Download statistics (CSV)</button><p>Lengths in amino acids (aa). Population SD includes all retained fragments. Repeated sequences are counted individually.</p></div><div id="plotT"><canvas id="chartT" width="2400" height="1440" role="img" aria-label="Peptide counts by length in amino acids"></canvas><button id="pngT">↓ Download chart (PNG)</button></div></section><p>Cleavage after K or R, including K–P and R–P sites, with zero missed cleavages. Each fragment spans the BSJ with at least two complete residues per side. The parent peptide length threshold does not apply to fragments. With a reference proteome, a second screen automatically removes fragments that occur anywhere within a reference protein, ignoring case. The first digestion results remain available.</p></div><div id="secondResult" hidden><h2>Second proteome screen</h2><p id="secondCount"></p><div class="row"><button id="secondSave" class="border">↓ Retained tryptic FASTA</button><button id="secondMatched">↓ Removed tryptic FASTA</button></div><section hidden id="summaryS"><div><table><caption>After the second proteome screen</caption><tbody id="metricsS"></tbody></table><button id="csvS" class="border">↓ Download statistics (CSV)</button> <button id="xlsS" class="border">↓ Download statistics (XLS)</button><p><button class="border" id="allScreened">↓ All screened peptides (FASTA)</button></p><p>Each FASTA header identifies the second screen result as retained or removed. Original BSJ markers are preserved.</p><p>Lengths in amino acids (aa). Population SD includes all retained fragments. Repeated sequences are counted individually.</p></div><div id="plotS"><canvas id="chartS" width="2400" height="1440" role="img" aria-label="Peptide counts by length in amino acids"></canvas><button id="pngS">↓ Download chart (PNG)</button></div></section></div><section hidden id="summary"><div><table><caption>Unfiltered · All candidate peptides</caption><tbody id="metrics"></tbody></table><button id="csv" class="border">↓ Download statistics (CSV)</button><p>Lengths in amino acids (aa). Population SD includes all generated peptides. Invalid input records are excluded.</p></div><div id="plot"><canvas id="chart" width="2400" height="1440" role="img" aria-label="Peptide counts by length in amino acids"></canvas><button id="png">↓ Download chart (PNG)</button></div></section><p>Both files use identical headers. ORFs include the stop codon and use DNA notation (T instead of U).</p><pre id=out></pre></footer>
 <details id=help><summary>Methods and input format</summary><p>Enter one complete copy of each circular RNA sequence in the 5′ → 3′ direction, with the back-splice junction (BSJ) between the last and first nucleotides. Use A, C, G, T or U. For multiple sequences, include a FASTA header for each record.</p><p>The tool translates each potential open reading frame (ORF) from AUG to the first in-frame stop codon (UAA, UAG or UGA) using the standard genetic code. The entire ORF, including the stop codon, must fit within one revolution. At least two complete amino acid codons must lie on each side of the BSJ. Lowercase letters mark the residue encoded by a split codon or the two residues flanking the junction. Each output FASTA header contains the source ID, input record number, start position and peptide length in amino acids. Record numbers and start positions begin at 1. Only matching peptides are exported. Predicted peptides do not establish that translation occurs. When a reference FASTA is selected, the full peptide must occur as an exact contiguous sequence within a single reference protein to count as a match. Case is ignored. Ambiguous residues are literal and stops separate protein segments. Unmatched peptides are reported separately. Repeated candidates are counted individually. All processing takes place in your browser. Imported files are read in chunks by a background worker. Each batch contains up to 5,000 records, including invalid records. The time estimate uses input bytes and elapsed time. FASTA downloads are assembled incrementally and become available when analysis finishes. Large outputs still require browser storage.</p><p><a style="color:#9fffd2" href="https://commons.wikimedia.org/wiki/File:Logo_UFRGS_formato_SVG-01.svg">UFRGS logo</a> by Maiquel Isago, <a style="color:#9fffd2" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p></details><div class="credits">
 <div><h2 id="authors">Project authors</h2>
 <div class="person"><span>LGPP</span>Dr. Rogerio Margis</div>
@@ -282,7 +282,7 @@ async function screen(file,ref,send){
  if(!records)throw Error('Empty reference proteome.')
  queries.clear()
  let head='',total=0,kept=0
- const parts=[[],[]],buf=['','']
+ const parts=[[],[],[]],buf=['','','']
  function flush(k){if(buf[k])parts[k].push(new Blob([buf[k]]));buf[k]=''}
  await read(file,file.size+ref.size,t=>{
  if(t.startsWith('>')){head=t;return}
@@ -290,8 +290,10 @@ async function screen(file,ref,send){
  const k=matched.has(t.toUpperCase())?1:0
  if(!k){kept++;bins.set(t.length,(bins.get(t.length)||0)+1)}
  buf[k]+=head+'\n'+t+'\n'
+ buf[2]+=head+'|second_screen='+(k?'removed':'retained')+'\n'+t+'\n'
+ if(buf[2].length>=1048576)flush(2)
  if(buf[k].length>=1048576)flush(k)
- },()=>{flush(0);flush(1)})
+ },()=>{flush(0);flush(1);flush(2)})
  send({done:true,total,kept,bins,records,outputs:parts.map(p=>new Blob(p,{type:'text/plain'}))})
 }
 function second(d){
@@ -322,7 +324,7 @@ function second(d){
  $('secondCount').textContent=ref.name+' · '+r.records.toLocaleString('en-US')+' proteins · '+(r.total-r.kept).toLocaleString('en-US')+' matches removed · '+r.kept.toLocaleString('en-US')+' retained.'+(r.kept?'':' No retained fragments to plot.')
  r.outputs.forEach((f,i)=>{
  files[7+i]=f
- const btn=$(i?'secondMatched':'secondSave')
+ const btn=$(['secondSave','secondMatched','allScreened'][i])
  btn.disabled=!f.size;btn.onclick=()=>download(7+i)
  })
  report(r.bins,r.total,r.kept,'S',r.total-r.kept)
@@ -387,11 +389,42 @@ function startRun(direct){
 }
 function download(k){
  const a=document.createElement('a');a.href=URL.createObjectURL(files[k])
- a.download=k===7?'Trypticdigestion_unmatched.fasta':k===8?'Trypticdigestion_matched.fasta':k===6?'Trypticdigestion.fasta':'CircPepCreator_'+['peptides','ORFs','unmatched_peptides','unmatched_ORFs','matched_peptides','matched_ORFs'][k]+'.fasta';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+ a.download=k===9?'Trypticdigestion_screened.fasta':k===7?'Trypticdigestion_unmatched.fasta':k===8?'Trypticdigestion_matched.fasta':k===6?'Trypticdigestion.fasta':'CircPepCreator_'+['peptides','ORFs','unmatched_peptides','unmatched_ORFs','matched_peptides','matched_ORFs'][k]+'.fasta';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
 }
 save.onclick=()=>download(0)
 saveOrf.onclick=()=>download(1)
 reset()
+function makeXls(rows,bins){
+ // Excel BIFF2 worksheet with numeric cells and ASCII labels.
+ const chunks=[]
+ const word=x=>[x&255,x>>>8&255]
+ function rec(type,data){chunks.push(Uint8Array.from([...word(type),...word(data.length),...data]))}
+ rec(9,[2,0,16,0])
+ for(const [col,width] of [40,18,16,4,22,18].entries())rec(36,[col,col,0,width])
+ function cell(r,c,v){
+ if(v==null)return
+ const addr=[...word(r),...word(c),0,0,0]
+ if(typeof v==='number'){
+ const d=new DataView(new ArrayBuffer(8));d.setFloat64(0,v,true)
+ rec(3,[...addr,...new Uint8Array(d.buffer)])
+ }else{
+ const t=new TextEncoder().encode(v)
+ rec(4,[...addr,t.length,...t])
+ }
+ }
+ ;['Metric','Value','Unit'].forEach((v,i)=>cell(0,i,v))
+ rows.forEach(([label,value],i)=>{
+ cell(i+1,0,label);cell(i+1,1,value==null?null:Number(value));cell(i+1,2,i===3?'percent':i<2?'sequences':i===2?'peptides':'aa')
+ })
+ cell(0,4,'Peptide length (aa)');cell(0,5,'Retained count')
+ let row=1,col=4
+ for(const [length,count] of [...bins].sort((a,b)=>a[0]-b[0])){
+ if(row>=16384){row=1;col+=2;cell(0,col,'Peptide length (aa)');cell(0,col+1,'Retained count')}
+ cell(row,col,length);cell(row++,col+1,count)
+ }
+ rec(10,[])
+ return new Blob(chunks,{type:'application/vnd.ms-excel'})
+}
 function report(bins,count,hits,suffix,removed){
  const el=id=>$(id+suffix)
  const prefix=suffix==='S'?'Trypticdigestion_unmatched_':suffix==='T'?'Trypticdigestion_':suffix?'CircPepCreator_unmatched_':'CircPepCreator_'
@@ -406,6 +439,13 @@ function report(bins,count,hits,suffix,removed){
  if(suffix==='T')rows.splice(0,4,['Unmatched peptides digested',count],['Parents without a qualifying fragment',count-n],['Retained tryptic peptides',n],['Retention (%)',count?(100*n/count).toFixed(2):null])
  if(suffix==='S')rows.splice(0,4,['Tryptic peptides screened',count],['Removed by second screen',removed],['Retained tryptic peptides',n],['Retention (%)',count?(100*n/count).toFixed(2):null])
  const csvText=['Metric,Value,Unit',...rows.map(([k,v],i)=>[k,v??'',(suffix==='T'||suffix==='S')&&i===3?'percent':i<2?'sequences':i<=3?'peptides':'aa'].join(','))].join('\r\n')+'\r\n'
+ if(suffix==='S')el('xls').onclick=()=>{
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(makeXls(rows,bins))
+ link.download=prefix+'statistics.xls'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+ }
  el('csv').onclick=()=>{
  const link=document.createElement('a')
  link.href=URL.createObjectURL(new Blob([csvText],{type:'text/csv;charset=utf-8'}))
